@@ -13,6 +13,7 @@ bool mpuPresent = checkI2CDevice(MPU6050_ADDR);
 bool maxPresent = checkI2CDevice(MAX30102_ADDR);
 if (!maxPresent || !mpuPresent) {
   currentError = ERR_SENSOR_DISCONNECT; // Code 2 transmis au Master
+```cpp
 
 
 5.2. Structure des Topics MQTT et Transfert JSON

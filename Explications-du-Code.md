@@ -1,4 +1,4 @@
-## 5. Architecture Logicielle & Explications du Code
+## 5. Explications du Code
 
 Tous les codes sources sont disponibles dans le dossier `/code_esp32/` du dépôt.
 

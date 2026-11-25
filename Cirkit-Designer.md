@@ -3,6 +3,9 @@
 L'ensemble du montage matériel a été modélisé sous **Cirkit Designer** avant l'assemblage physique.
 
 
+<img width="727" height="463" alt="Capture d&#39;écran 2026-11-25 175931" src="https://github.com/user-attachments/assets/98e7a0b5-3f07-4815-85d3-4c4656abc92f" />
+
+
 ### Tableau récapitulatif des connexions
 
 #### A. Nœud Principal (ESP32 #1 — Slave I2C `0x55`)

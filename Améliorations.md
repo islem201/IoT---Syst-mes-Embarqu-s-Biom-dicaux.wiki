@@ -4,7 +4,7 @@ Le développement et les tests sur banc d'essai matériel ont mis en évidence p
 
 ---
 
-### 7.1. Problèmes Rencontrés et Solutions Implémentées
+### 8.1. Problèmes Rencontrés et Solutions Implémentées
 
 #### A. Communication I2C Inter-ESP32 et Transmission des Codes d'Erreur (Codes 2, 3 et 8)
 * **Problème initial :** Bien que la liaison physique I2C entre l'ESP32 #1 (Esclave `0x55`) et l'ESP32 #2 (Maître de diagnostic) soit fonctionnelle, le Maître affichait systématiquement `0` ou basculait en erreur de communication (`Code 8`), sans remonter les défauts détectés par l'Esclave. Deux causes matérielles ont été identifiées :
@@ -34,7 +34,7 @@ Le développement et les tests sur banc d'essai matériel ont mis en évidence p
 
 ---
 
-### 7.2. Évolution de l'Interface de Supervision : Comparatif des Versions Node-RED
+### 8.2. Évolution de l'Interface de Supervision : Comparatif des Versions Node-RED
 
 Au cours du projet, l'architecture logicielle côté serveur (Node-RED Dashboard 2.0) a évolué d'une première version fonctionnelle simplifiée vers une version avancée orientée exploitation clinique et maintenance.
 
@@ -48,7 +48,7 @@ Au cours du projet, l'architecture logicielle côté serveur (Node-RED Dashboard
 
 ---
 
-### 7.3. Perspectives d'Amélioration
+### 8.3. Perspectives d'Amélioration
 
 Pour prolonger ce prototype vers un dispositif médical connecté complet, plusieurs évolutions techniques sont envisageables :
 

@@ -1,3 +1,5 @@
+
+<img width="1920" height="1080" alt="Architecture IoT biomédicale" src="https://github.com/user-attachments/assets/99c1e1f6-f0d7-435d-b6c9-ba034c267b51" />
 # Système Embarqué Biomédical IoT : Monitoring Physiologique, Diagnostic Matériel et Alerte Temps Réel
 
 Ce projet met en œuvre une architecture IoT distribuée autour de **trois cartes ESP32** et d'un **Raspberry Pi 4** (hébergeant un broker MQTT Mosquitto et Node-RED). Le système mesure en temps réel la fréquence cardiaque (BPM), la saturation en oxygène ($SpO_2$) et l'accélération d'un patient (détection de chute/choc), diagnostique l'état matériel du bus I2C en continu, et déclenche une alarme sonore et visuelle acquittable physiquement.

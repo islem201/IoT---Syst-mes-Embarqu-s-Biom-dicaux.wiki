@@ -1,5 +1,4 @@
 
-<img width="1920" height="1080" alt="Architecture IoT biomédicale" src="https://github.com/user-attachments/assets/99c1e1f6-f0d7-435d-b6c9-ba034c267b51" />
 # Système Embarqué Biomédical IoT : Monitoring Physiologique, Diagnostic Matériel et Alerte Temps Réel
 
 Ce projet met en œuvre une architecture IoT distribuée autour de **trois cartes ESP32** et d'un **Raspberry Pi 4** (hébergeant un broker MQTT Mosquitto et Node-RED). Le système mesure en temps réel la fréquence cardiaque (BPM), la saturation en oxygène ($SpO_2$) et l'accélération d'un patient (détection de chute/choc), diagnostique l'état matériel du bus I2C en continu, et déclenche une alarme sonore et visuelle acquittable physiquement.
@@ -18,3 +17,5 @@ Notre système repose sur la séparation des responsabilités entre trois nœuds
 3. **Nœud de Pilotage (ESP32 #3 — Actionneur & Acquittement MQTT) :** Écoute les ordres d'alerte émis par Node-RED (`esp32/alarme/commande`), déclenche une sirène modulée (**buzzer GT520**) et une **LED d'alerte**, et permet à un opérateur d'acquitter l'alarme via un **bouton poussoir physique** (`esp32/alarme/command`).
 4. **Serveur Central (Raspberry Pi 4 — Broker Mosquitto + Node-RED Dashboard 2.0) :** Centralise les flux MQTT, affiche les courbes et jauges en temps réel, archive les mesures au format CSV, évalue les seuils cliniques/physiques et pilote l'alarme à distance.
 <img width="805" height="637" alt="Capture d&#39;écran 2026-11-25 183848" src="https://github.com/user-attachments/assets/951157fd-61dc-4e64-b934-63e1ac62583f" />
+<img width="1920" height="1080" alt="Architecture IoT biomédicale" src="https://github.com/user-attachments/assets/99c1e1f6-f0d7-435d-b6c9-ba034c267b51" />
+

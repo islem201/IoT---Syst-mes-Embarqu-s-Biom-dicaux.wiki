@@ -1,4 +1,4 @@
-## 4. Schémas Électriques et Câblage (Schematics)
+## 5. Schémas Électriques et Câblage (Schematics)
 
 L'ensemble du montage matériel a été modélisé sous **Cirkit Designer** avant l'assemblage physique.
 

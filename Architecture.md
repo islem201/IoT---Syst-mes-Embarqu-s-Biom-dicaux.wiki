@@ -1,6 +1,6 @@
-## 6. Architecture Logicielle & Explications du Code
+## 4. Architecture Logicielle & Explications du Code
 
-6.1. Structure des Topics MQTT et Transfert JSON
+4.1. Structure des Topics MQTT et Transfert JSON
 Les données d'accélération et de gyroscope sont sérialisées au format JSON avant publication sur le broker (172.18.32.42:1883) :
 
 | Topic MQTT | Direction | Format / Exemple de Payload | Rôle |
@@ -17,5 +17,5 @@ Les données d'accélération et de gyroscope sont sérialisées au format JSON 
 
 
 
-6.2. Logique Non-Bloquante d'Alarme et d'Acquittement (ESP32 #3)
+4.2. Logique Non-Bloquante d'Alarme et d'Acquittement (ESP32 #3)
 Sur l'ESP32 de pilotage, la génération sonore (tone() alternant 2200 Hz et 1400 Hz toutes les 250 ms) et le clignotement de la LED sont cadencés via millis() sans aucun delay() bloquant. L'appui sur le bouton IO26 est ainsi détecté instantanément pour couper l'alerte et publier l'acquittement vers Node-RED.

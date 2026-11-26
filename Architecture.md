@@ -13,7 +13,8 @@ Les données d'accélération et de gyroscope sont sérialisées au format JSON 
 | `esp32/alarme/command` | ESP32 #3 $\rightarrow$ RPi | `"on"` / `"off"` | État du bouton physique d'acquittement |
 
 
-<img width="596" height="589" alt="image" src="https://github.com/user-attachments/assets/93245a24-a19e-4450-bbb7-ebf498e5c16b" />
+<img width="345" height="310" alt="image" src="https://github.com/user-attachments/assets/1ab594b3-d2ae-441a-8a28-68f19eb779a3" />
+
 
 
 6.2. Logique Non-Bloquante d'Alarme et d'Acquittement (ESP32 #3)

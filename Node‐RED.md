@@ -1,10 +1,10 @@
-## 7. Supervision Node-RED et Tableau de Bord
+## 8. Supervision Node-RED et Tableau de Bord
 
 La couche applicative déployée sur le Raspberry Pi (`172.18.32.42:1880`) assure la collecte des messages MQTT, l'analyse des seuils physiologiques et inertiels, le pilotage de l'alarme distante et l'archivage des données. Son développement s'est effectué en deux étapes : une première architecture de validation fonctionnelle, suivie d'une refonte complète orientée exploitation clinique et paramétrage dynamique.
 
 ---
 
-### 7.1. Version Initiale : Architecture Simplifiée de Prototypage
+### 8.1. Version Initiale : Architecture Simplifiée de Prototypage
 
 La première version du flux reposait sur un routage direct entre les entrées MQTT (`esp32/sante/bpm`, `esp32/sante/spo2`, `esp32/mpu6050/accel`, `esp32/diagnostic/erreur`) et des composants graphiques standards de Node-RED Dashboard 2.0 (`ui-gauge`, `ui-chart` et `ui-table`).
 
@@ -21,7 +21,7 @@ Cette première interface permettait de valider la chaîne d'acquisition de bout
 
 ---
 
-### 7.2. Version Finale : Architecture Modulaire et Supervision Complète
+### 8.2. Version Finale : Architecture Modulaire et Supervision Complète
 
 Le flux Node-RED complet et finalisé est exporté dans le dépôt sous `/node_red/flow_sante.json`. Il est organisé en quatre blocs fonctionnels distincts : ingestion MQTT, moteur d'évaluation et d'enregistrement, composants d'interface utilisateur (`ui-template`) et serveur de téléchargement HTTP.
 

@@ -1,5 +1,3 @@
-**Mini-projet Systèmes Embarqués Biomédicaux, ISIS 2026 · Partie TinyML et intégration Thématique choisie : observance médicamenteuse et sécurité à domicile**
-
 Ce wiki décrit un pilulier connecté qui surveille les constantes d'une personne âgée, rappelle la prise de ses médicaments, vérifie que la boîte a bien été ouverte et contrôle par caméra que c'est le bon médicament qui est pris. Trois modèles d'intelligence artificielle tournent directement sur des cartes ESP32 (Edge Impulse), et Node-RED orchestre l'ensemble.
 Cette page raconte comment nous avons entraîné les **trois modèles TinyML** du pilulier connecté avec **Edge Impulse** : un modèle pour les constantes vitales (`MAX30102`), un modèle pour le geste d'ouverture de la boîte (`MPU6050`) et un modèle de vision pour reconnaître le médicament (caméra `XIAO ESP32S3 Sense`). Pour chaque capteur, on montre les captures de nos entraînements dans l'ordre où on les a faits, on explique **pourquoi on a choisi chaque paramètre**, puis on **interprète les résultats** (ce qui marche, ce qui ne marche pas, et pourquoi).
 

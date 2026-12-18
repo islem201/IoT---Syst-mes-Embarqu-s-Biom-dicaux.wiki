@@ -333,6 +333,6 @@ Ces résultats nous ont fait passer à **FOMO (`MobileNetV2 0.35`)**, le détect
 
 ---
 
-**Équipe** : GHAZOUANI Mohamed Islem · DAHEN Dhouha · SAMB Aminata · ISIS Castres, FIE4 (2026-2027)
+**Équipe** : GHAZOUANI Mohamed Islem · DAHEN Dhouha · SAMBA Aminata · ISIS Castres, FIE4 (2026-2027)
 
 **Références** : [Documentation Edge Impulse](https://docs.edgeimpulse.com/) · [FOMO : Object detection for constrained devices](https://docs.edgeimpulse.com/docs/edge-impulse-studio/learning-blocks/object-detection/fomo-object-detection-for-constrained-devices) · [DFRobot MAX30102](https://wiki.dfrobot.com/sen0344/docs/19237)

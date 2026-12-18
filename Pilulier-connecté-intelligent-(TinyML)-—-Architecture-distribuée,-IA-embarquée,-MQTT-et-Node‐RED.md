@@ -1,7 +1,8 @@
 # Pilulier connecté intelligent : la partie TinyML (Edge Impulse)
 
-**Mini-projet Systèmes Embarqués Biomédicaux, ISIS 2026 · Entraînement et évaluation des 3 modèles d'IA embarquée**
+**Mini-projet Systèmes Embarqués Biomédicaux, ISIS 2026 · Partie TinyML et intégration Thématique choisie : observance médicamenteuse et sécurité à domicile**
 
+Ce wiki décrit un pilulier connecté qui surveille les constantes d'une personne âgée, rappelle la prise de ses médicaments, vérifie que la boîte a bien été ouverte et contrôle par caméra que c'est le bon médicament qui est pris. Trois modèles d'intelligence artificielle tournent directement sur des cartes ESP32 (Edge Impulse), et Node-RED orchestre l'ensemble.
 Cette page raconte comment nous avons entraîné les **trois modèles TinyML** du pilulier connecté avec **Edge Impulse** : un modèle pour les constantes vitales (`MAX30102`), un modèle pour le geste d'ouverture de la boîte (`MPU6050`) et un modèle de vision pour reconnaître le médicament (caméra `XIAO ESP32S3 Sense`). Pour chaque capteur, on montre les captures de nos entraînements dans l'ordre où on les a faits, on explique **pourquoi on a choisi chaque paramètre**, puis on **interprète les résultats** (ce qui marche, ce qui ne marche pas, et pourquoi).
 
 > L'architecture générale (MQTT, Node-RED, câblage, machine à états) est décrite sur la page principale : [Pilulier connecté intelligent (TinyML)](Pilulier-connecté-intelligent-(TinyML)-—-Architecture-distribuée,-IA-embarquée,-MQTT-et-Node‐RED).
@@ -11,6 +12,7 @@ Cette page raconte comment nous avons entraîné les **trois modèles TinyML** d
 ---
 
 ## Sommaire
+0. [Pourquoi ce projet : contexte et cas clinique](#0-pourquoi-ce-projet--contexte-et-cas-clinique)
 1. [La démarche Edge Impulse, en bref](#1-la-démarche-edge-impulse-en-bref)
 2. [Modèle 1 : constantes vitales (MAX30102)](#2-modèle-1--constantes-vitales-max30102)
 3. [Modèle 2 : geste d'ouverture de la boîte (MPU6050)](#3-modèle-2--geste-douverture-de-la-boîte-mpu6050)
@@ -19,6 +21,63 @@ Cette page raconte comment nous avons entraîné les **trois modèles TinyML** d
 6. [Ce qu'on retient et pistes d'amélioration](#6-ce-quon-retient-et-pistes-damélioration)
 
 ---
+## 0. Pourquoi ce projet : contexte et cas clinique
+
+### 0.1 Le problème en chiffres
+
+Avant de parler d'IA, il faut comprendre **à quoi sert le pilulier**. Il répond à deux problèmes très fréquents du suivi à domicile : **oublier** une prise (inobservance) et **se tromper** de médicament.
+
+| Chiffre | Ce que ça veut dire pour nous | Source |
+| :--- | :--- | :--- |
+| **≈ 14 millions** de personnes hypertendues en France | Une maladie très fréquente, avec un traitement à prendre tous les jours et à vie | HAS |
+| **1 hypertendu traité sur 2** a une pression mal contrôlée | Le traitement est souvent mal suivi, trop intense ou mal adapté : c'est l'observance qui pose problème | HAS |
+| **5 à 7 médicaments** par jour en moyenne après 70 ans | Plus il y a de boîtes, plus le risque d'oubli ou de confusion est grand | ANSM / Revue du Praticien |
+| **≈ 1 hospitalisation sur 4** après 80 ans est liée aux médicaments (iatrogénie) | Une erreur de prise peut avoir des conséquences graves | Revue du Praticien |
+| Les **troubles de la mémoire** sont un facteur de risque de mauvaise prise | Notre public a besoin de rappels et de vérifications automatiques | HAS |
+| La HAS conseille de **ne pas changer de marque** en cours de traitement | Quand l'aspect d'un comprimé change (générique), la personne peut se tromper : une vérification **visuelle** du médicament a donc un vrai intérêt | HAS |
+
+### 0.2 Le cas clinique (fictif)
+
+> **Attention : ce cas clinique est entièrement fictif.** Il sert de fil rouge pédagogique pour notre démonstration. Il ne décrit pas un vrai patient et ne remplace pas un avis médical.
+
+**Madame D., 78 ans**, vit seule à son domicile.
+- Elle est suivie pour une **pathologie cardiovasculaire** et prend **plusieurs médicaments** chaque jour.
+- Elle a de **légers troubles de la mémoire** : il lui arrive d'oublier si elle a déjà pris ses comprimés, ou de confondre deux boîtes.
+- Sa **fille**, qui habite loin, souhaite être prévenue en cas de problème (constantes anormales, prise oubliée, mauvais médicament).
+
+**Problématique** : comment aider Madame D. à prendre **le bon médicament au bon moment**, et prévenir un aidant quand quelque chose ne va pas ?
+
+**Ce que le pilulier fait pour elle :**
+1. Il **mesure** en continu son pouls et sa SpO2 (MAX30102), et l'IA classe son état.
+2. Il **l'alerte** (buzzer, LED, tableau de bord) à l'heure du rappel ou en cas d'anomalie.
+3. Il **vérifie** qu'elle ouvre et referme bien la boîte (MPU6050).
+4. Il **contrôle** par caméra qu'elle prend **le bon** médicament (FOMO).
+
+Une boîte ouverte ne prouve pas que le bon médicament a été pris : c'est pour ça que la caméra est indispensable en plus du MPU6050.
+
+### 0.3 Les médicaments choisis et le scénario de démonstration
+
+Pour la démo, on a besoin de **trois médicaments** que la caméra doit apprendre à reconnaître. On a choisi des boîtes **faciles à trouver** et **visuellement différentes** :
+
+| Médicament | Ce que c'est en réalité | Aspect dans notre jeu de données | Pourquoi on l'a choisi |
+| :--- | :--- | :--- | :--- |
+| **DAFALGAN** | Paracétamol (antidouleur, contre la fièvre) | Gélule bicolore rouge et blanche | Forme et couleur très reconnaissables |
+| **Doliprane** | Paracétamol aussi, d'une autre marque | Comprimé blanc allongé | Même molécule que DAFALGAN mais un aspect différent : c'est exactement le cas « changement de marque » qui crée des erreurs de prise chez les personnes âgées |
+| **PREDNISOLONE** | Corticoïde (anti-inflammatoire) | Petit comprimé blanc rond | Un comprimé blanc lui aussi : c'est le cas le plus difficile à distinguer du Doliprane pour la caméra |
+
+Chaque anomalie détectée par le MAX30102 est associée à un médicament « attendu », pour que la caméra ait une cible à vérifier :
+
+| Classe MAX30102 | Seuil (démo) | Médicament attendu (démo) | Priorité |
+| :--- | :--- | :--- | :--- |
+| `hypoxie` | SpO2 < 94 % | DAFALGAN | Critique |
+| `hypertension` | systolique ≥ 140 ou diastolique ≥ 90 mmHg (tension **simulée**) | Doliprane | Élevée |
+| `tachycardie` | BPM > 100 | PREDNISOLONE | Élevée |
+| `normal` | valeurs dans la norme | aucun | Veille |
+
+> **Cette association est fictive et médicalement fausse, volontairement.** Aucun de ces trois médicaments ne traite une hypoxie, une hypertension ou une tachycardie. On s'en sert uniquement pour donner trois « cibles » différentes à la caméra et tester la vérification croisée « anomalie → bon médicament ». Dans un vrai dispositif, le médicament à prendre est fixé par l'**ordonnance** du médecin, jamais déduit d'une mesure. Les seuils sont aussi des valeurs de démonstration : une hypertension se confirme sur plusieurs mesures dans le temps, pas sur une seule. Enfin, ce pilulier est un **prototype pédagogique**, pas un dispositif médical (il faudrait un marquage CE et une validation clinique).
+
+**Le scénario de démo, en une phrase** : le MAX30102 détecte une hypoxie → l'alarme sonne → Madame D. ouvre la boîte (MPU6050 : `ouverture`) → la caméra voit le DAFALGAN attendu (conforme) → elle referme la boîte (MPU6050 : `fermeture`) → la prise est validée, l'alarme s'arrête et l'événement est enregistré.
+
 
 ## 1. La démarche Edge Impulse, en bref
 
